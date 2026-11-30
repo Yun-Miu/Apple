@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From Seed to Apple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f2ef;--ink:#1f3a2f;--muted:#4f6b5f;--panel:#ffffff;--accent:#c9302c;--track:#b9d3ca;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10201b;--ink:#e3f1ea;--muted:#9bb8ab;--panel:#18302a;--accent:#ff6b5f;--track:#2d4a40}}
+:root[data-theme="dark"]{--bg:#10201b;--ink:#e3f1ea;--muted:#9bb8ab;--panel:#18302a;--accent:#ff6b5f;--track:#2d4a40}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 16px 28px}
+h1{font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.sub{margin:0 0 16px;color:var(--muted)}
+.stage{border-radius:18px;overflow:hidden;background:#cfe9f2}
+svg{display:block;width:100%;height:auto}
+.panel{margin-top:14px;background:var(--panel);border-radius:14px;padding:14px 16px}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+#stageName{font-weight:800;font-size:1.15rem}
+#stageTime{color:var(--muted)}
+.row{display:flex;gap:12px;align-items:center}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 20px;background:var(--accent);color:#fff;cursor:pointer;min-width:92px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+input[type=range]{flex:1;accent-color:var(--accent);height:28px}
+.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin:2px 4px 0 112px}
+@media(max-width:560px){.ticks{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>From seed to apple</h1>
+<p class="sub">Watch one apple tree grow through five years and into early winter. Press play, or drag the slider to scrub through time.</p>
+<div class="stage">
+<svg id="scene" viewBox="0 0 800 600" role="img" aria-label="Animation of an apple tree growing from a seed into a tree with ripe red apples">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec9e8"/><stop offset="1" stop-color="#e8f5ee"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset="1" stop-color="#3b2a1f"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="385" fill="url(#sky)"/>
+<circle id="glowc" r="70" fill="url(#glow)"/>
+<circle id="sun" r="24" fill="#ffe36b"/>
+<rect id="dim" width="800" height="385" fill="#34465a" opacity="0"/><g id="clouds" opacity=".92"></g>
+<path d="M0 372 Q200 352 400 366 T800 360 V385 H0Z" fill="#8cc063"/>
+<rect y="380" width="800" height="220" fill="url(#soil)"/>
+<rect y="378" width="800" height="9" fill="#5e9c3f"/>
+<g id="fm"></g>
+<path id="snowg" d="M0 372 Q200 352 400 366 T800 360 V387 H0Z" fill="#f4f9ff" transform="translate(0 387) scale(1 0) translate(0 -387)"/>
+<g fill="#2b1d14" opacity=".55"><circle cx="90" cy="450" r="6"/><circle cx="640" cy="430" r="8"/><circle cx="700" cy="520" r="5"/><circle cx="200" cy="560" r="7"/><circle cx="560" cy="555" r="5"/><circle cx="120" cy="500" r="4"/></g>
+
+<rect id="wet" y="387" width="800" height="213" fill="#000" opacity="0"/>
+<g id="roots" fill="none" stroke="#d9c4a0" stroke-linecap="round">
+<path pathLength="1" stroke-width="5" d="M400 442 C400 480 390 510 378 548"/>
+<path pathLength="1" stroke-width="4" d="M400 446 C420 480 440 500 474 520"/>
+<path pathLength="1" stroke-width="4" d="M400 446 C380 470 350 485 318 492"/>
+<path pathLength="1" stroke-width="3" d="M386 520 C370 530 356 532 338 550"/>
+<path pathLength="1" stroke-width="3" d="M440 497 C455 515 458 535 470 560"/>
+</g>
+<ellipse id="seed" cx="400" cy="450" rx="11" ry="16" fill="#7a4a24" stroke="#4a2c14" stroke-width="2"/>
+<path id="sprout" pathLength="1" d="M400 440 L400 372" fill="none" stroke="#7fc24a" stroke-width="5" stroke-linecap="round"/>
+<g id="cotyl" fill="#7fc24a"><ellipse cx="386" cy="372" rx="15" ry="7" transform="rotate(-25 386 372)"/><ellipse cx="414" cy="372" rx="15" ry="7" transform="rotate(25 414 372)"/></g>
+
+<g id="tree">
+<g id="wood" fill="none" stroke="#6b4a2f" stroke-linecap="round">
+<path pathLength="1" stroke-width="22" d="M400 382 C400 330 396 280 400 205"/>
+<path pathLength="1" stroke-width="10" d="M399 300 C380 285 350 275 322 250"/>
+<path pathLength="1" stroke-width="10" d="M401 282 C425 265 455 258 482 232"/>
+<path pathLength="1" stroke-width="7" d="M398 245 C385 225 372 205 360 178"/>
+<path pathLength="1" stroke-width="7" d="M402 235 C418 215 432 195 446 172"/>
+<path pathLength="1" stroke-width="6" d="M400 210 C400 190 402 170 400 150"/>
+</g>
+<g id="leaves"></g>
+<g id="leafsnow" fill="#fff" opacity="0"></g>
+<g id="blossoms"></g>
+<g id="apples"></g>
+</g>
+<g id="rain" stroke="#d5e8ff" stroke-width="1.6" stroke-linecap="round"></g>
+<g id="splash" fill="none" stroke="#e6f2ff" stroke-width="1.2"></g>
+<g id="snow" fill="#fff"></g>
+</svg>
+</div>
+
+<div class="panel">
+<div class="cap"><span id="stageName">Seed in the soil</span><span id="stageTime">Day 0</span></div>
+<div class="row">
+<button id="play" type="button">Play</button>
+<input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Growth timeline">
+</div>
+<div class="ticks"><span>Seed</span><span>Sprout</span><span>Sapling</span><span>Young tree</span><span>Blossoms</span><span>Apples</span><span>Winter</span></div>
+</div>
+</main>
+
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg", DURATION=40000;
+var $=function(id){return document.getElementById(id)};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function clamp(x){return x<0?0:x>1?1:x}
+function seg(p,a,b){var t=clamp((p-a)/(b-a));return t*t*(3-2*t)}
+function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+var seed=1234;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+
+/* roots */
+var roots=[].slice.call($("roots").children), rootRange=[[.12,.3],[.16,.34],[.18,.36],[.26,.4],[.28,.42]];
+/* wood */
+var wood=[].slice.call($("wood").children), woodRange=[[.3,.55],[.46,.58],[.48,.6],[.53,.64],[.55,.66],[.57,.68]];
+
+/* leaves */
+var centers=[[322,250],[482,232],[360,178],[446,172],[400,150],[400,205],[352,215],[452,205],[345,270],[470,265]];
+var greens=["#2f7d3a","#3f9448","#52a852","#2a6e35","#66b85a"];
+var leafG=$("leaves"), leaves=[];
+centers.forEach(function(c){
+  for(var i=0;i<9;i++){
+    var a=rnd()*6.283, d=rnd()*52, r=16+rnd()*14;
+    var x=c[0]+Math.cos(a)*d, y=c[1]+Math.sin(a)*d*.8;
+    var el=mk("circle",{r:r,fill:greens[(rnd()*greens.length)|0]},leafG);
+    leaves.push({el:el,x:x,y:y,t:.6+rnd()*.12,c:el.getAttribute("fill")});
+    if(Math.random()<.6)mk("ellipse",{cx:x,cy:y-r*.55,rx:r*.7,ry:r*.3},$("leafsnow"));
+  }
+});
+
+/* apples + blossoms */
+var spots=[[340,266],[472,254],[372,204],[434,198],[392,176],[416,236],[350,238],[456,222],[330,236],[488,244]];
+var blG=$("blossoms"), apG=$("apples"), apples=[];
+spots.forEach(function(s,i){
+  var b=mk("g",{},blG);
+  for(var k=0;k<5;k++){var an=k*1.2566;mk("circle",{cx:s[0]+Math.cos(an)*5,cy:s[1]+Math.sin(an)*5,r:4.5,fill:"#fde2ea"},b)}
+  mk("circle",{cx:s[0],cy:s[1],r:2.5,fill:"#f2b33d"},b);
+  var g=mk("g",{},apG);
+  var stem=mk("path",{d:"M"+s[0]+" "+(s[1]-10)+" q2 -7 6 -9",stroke:"#5a3b1f","stroke-width":2,fill:"none","stroke-linecap":"round"},g);
+  var ap=mk("circle",{cx:s[0],cy:s[1],r:0,fill:"#7fc24a"},g);
+  var hl=mk("circle",{cx:s[0]-4,cy:s[1]-4,r:0,fill:"#fff",opacity:.35},g);
+  apples.push({b:b,g:g,ap:ap,hl:hl,stem:stem,t:.82+i*.008,fall:(i%3!==2),fs:.95+i*.004,dx:(rnd()-.5)*26,ty:366+rnd()*8,y0:s[1]});
+});
+
+function lerp(a,b,t){return Math.round(a+(b-a)*t)}
+var stages=[
+ [0,"Seed in the soil","Day 0"],
+ [.12,"Roots reach down, a sprout reaches up","Week 2"],
+ [.3,"A sapling takes shape","Year 1"],
+ [.45,"The young tree grows branches and leaves","Year 3"],
+ [.7,"Blossoms open","Spring, year 5"],
+ [.82,"Apples grow and ripen","Summer, year 5"],
+ [.95,"Ripe apples fall to the ground","Autumn, year 5"]
+];
+
+var P=0,RAIN=0,WIN=0,WS=.84,capG;
+var storms=[[.07,.2],[.38,.48],[.62,.7]];
+function rainAt(p){var m=0;storms.forEach(function(s){var w=s[1]-s[0];var v=Math.min(seg(p,s[0],s[0]+w*.3),1-seg(p,s[1]-w*.3,s[1]));m=Math.max(m,v)});return m}
+function draw(p,w){
+  RAIN=rainAt(p);WIN=w;
+  $("dim").setAttribute("opacity",RAIN*.35+w*.3);$("wet").setAttribute("opacity",RAIN*.15);
+  $("glowc").setAttribute("opacity",(1-RAIN*.85)*(1-w*.5));$("sun").setAttribute("opacity",(1-RAIN*.7)*(1-w*.5));
+  $("snowg").setAttribute("transform","translate(0 387) scale(1 "+seg(w,.25,.9)+") translate(0 -387)");
+  /* sun & sky */
+  var sx=90+620*p, sy=150-Math.sin(Math.PI*p)*90;
+  $("sun").setAttribute("cx",sx);$("sun").setAttribute("cy",sy);
+  $("glowc").setAttribute("cx",sx);$("glowc").setAttribute("cy",sy);
+  /* seed */
+  var sa=seg(p,.0,.14), seedScale=1+sa*.5, so=1-seg(p,.3,.45)*.7;
+  var sd=$("seed");sd.setAttribute("transform","translate(400 450) scale("+seedScale+") translate(-400 -450)");sd.setAttribute("opacity",so);
+  /* roots */
+  roots.forEach(function(r,i){var g=seg(p,rootRange[i][0],rootRange[i][1]);r.setAttribute("stroke-dasharray","1 1");r.setAttribute("stroke-dashoffset",1-g);r.setAttribute("opacity",g>0?1:0)});
+  /* sprout */
+  var sp=seg(p,.12,.28);var spr=$("sprout");spr.setAttribute("stroke-dasharray","1 1");spr.setAttribute("stroke-dashoffset",1-sp);
+  spr.setAttribute("opacity",sp>0?1-seg(p,.4,.5):0);
+  var co=$("cotyl"), cs=seg(p,.26,.34);
+  co.setAttribute("transform","translate(400 372) scale("+cs+") translate(-400 -372)");co.setAttribute("opacity",cs*(1-seg(p,.5,.58)));
+  /* wood */
+  wood.forEach(function(w,i){var g=seg(p,woodRange[i][0],woodRange[i][1]);w.setAttribute("stroke-dasharray","1 1");w.setAttribute("stroke-dashoffset",1-g);w.setAttribute("opacity",g>0?1:0)});
+  /* leaves */
+  var AC=["#d98a1f","#c9611c","#e0b72e","#b5481c"];
+  leaves.forEach(function(l){
+    var s=seg(p,l.t,l.t+.1),u=(l.t-.6)/.12,e=0;
+    l.el.setAttribute("fill",l.c);
+    l.el.setAttribute("opacity",1-e*.9);
+    l.el.setAttribute("transform","translate("+l.x+" "+(l.y+e*80)+") scale("+(s*(1-e*.85))+")");
+  });
+  /* blossoms + apples */
+  apples.forEach(function(a,i){
+    var bIn=seg(p,.70+i*.004,.76+i*.004), bOut=1-seg(p,a.t,a.t+.03);
+    a.b.setAttribute("opacity",bIn*bOut);
+    var g=seg(p,a.t,a.t+.08), r=13*g;
+    a.ap.setAttribute("r",r);a.hl.setAttribute("r",r*.3);
+    var ripe=seg(p,.86,.94);
+    a.ap.setAttribute("fill","rgb("+lerp(127,208,ripe)+","+lerp(194,44,ripe)+","+lerp(74,40,ripe)+")");
+    var f=a.fall?clamp((p-a.fs)/.04):0,dx=0,dy=0;
+    if(f>0){var D=a.ty-a.y0;if(f<.75){var u=f/.75;dy=D*u*u}else{var v=(f-.75)/.25;dy=D-14*Math.sin(Math.PI*v)}dx=a.dx*f}
+    a.g.setAttribute("transform","translate("+dx+" "+dy+")");
+    a.stem.setAttribute("opacity",g>0.2&&f<=0?1:0);
+  });
+  /* caption */
+  var st=stages[0];for(var i=0;i<stages.length;i++)if(p>=stages[i][0])st=stages[i];
+  if(w>0)st=w<.35?[0,"The first snowflakes drift in","Early winter, year 5"]:[0,"Snow settles on the tree","Early winter, year 5"];
+  $("stageName").textContent=st[1];$("stageTime").textContent=st[2];
+  capG.setAttribute("opacity",seg(w,.35,.8));
+  $("leafsnow").setAttribute("opacity",seg(w,.4,.9)*.9);
+  flowers.forEach(function(f){var s=seg(p,f.t,f.t+.04)*f.s*(1-seg(w,.05,.4));f.g.setAttribute("transform","translate("+f.x+" "+f.y+") scale("+s+")")});
+}
+function render(t){
+  var p=clamp(t/WS),w=clamp((t-WS)/(1-WS));
+  P=t;draw(p,w);
+  $("scrub").value=Math.round(t*1000);
+}
+
+/* sway */
+var tree=$("tree");
+/* clouds */
+var cloudG=$("clouds"),clouds=[];
+[[60,90,1],[260,60,.8],[470,110,1.15],[650,70,.9],[820,130,1.05],[-120,45,.75]].forEach(function(c,i){
+  var g=mk("g",{fill:"#fff"},cloudG);
+  [[0,0,52,17],[-30,6,32,13],[32,5,36,14],[8,-12,30,14]].forEach(function(q){mk("ellipse",{cx:q[0],cy:q[1],rx:q[2],ry:q[3]},g)});
+  clouds.push({g:g,x:c[0],y:c[1],s:c[2],v:5+i*1.7});
+});
+/* rain */
+var rainG=$("rain"),splashG=$("splash"),drops=[],splashes=[],NR=140,sIdx=0,i0;
+for(i0=0;i0<NR;i0++)drops.push({el:mk("line",{opacity:0},rainG),x:Math.random()*800,y:-Math.random()*380,v:480+Math.random()*220});
+for(i0=0;i0<30;i0++)splashes.push({el:mk("ellipse",{cx:0,cy:378,rx:0,ry:0,opacity:0},splashG),age:1});
+/* snow caps on branches + snowflakes */
+capG=mk("g",{fill:"none",stroke:"#fff","stroke-linecap":"round",opacity:0},tree);
+wood.slice(1).forEach(function(w0){var c=w0.cloneNode(false),sw=+w0.getAttribute("stroke-width");c.setAttribute("stroke-width",sw*.45);c.setAttribute("transform","translate(0 "+(-sw*.3)+")");capG.appendChild(c)});
+var flakeG=$("snow"),flakes=[],NF=130;
+for(i0=0;i0<NF;i0++)flakes.push({el:mk("circle",{r:1.4+Math.random()*2.2,opacity:0},flakeG),x:Math.random()*800,y:-Math.random()*380,v:30+Math.random()*50,ph:Math.random()*6});
+/* forget-me-nots */
+var fmG=$("fm"),flowers=[];
+for(var c0=0;c0<16;c0++){
+  var cx0=40+Math.random()*720;if(Math.abs(cx0-400)<30)cx0+=cx0<400?-50:50;
+  var n0=4+((Math.random()*3)|0);
+  for(var k0=0;k0<n0;k0++){
+    var fx=cx0+(Math.random()-.5)*46,fy=375+Math.random()*9,g0=mk("g",{},fmG);
+    for(var q0=0;q0<5;q0++){var an=q0*1.2566+.3;mk("circle",{cx:Math.cos(an)*2.6,cy:Math.sin(an)*2.6,r:2.3,fill:"#6f9dff"},g0)}
+    mk("circle",{r:1.3,fill:"#ffe066"},g0);
+    flowers.push({g:g0,x:fx,y:fy,s:.65+(fy-375)/9*.5,t:.82+Math.random()*.1});
+  }
+}
+var lastT=0;
+function frame(t){
+  var dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  var amp=P>.6?(P<.75?(P-.6)/.15:1):0;
+  var a=reduce?0:Math.sin(t/1100)*(1.1+RAIN*.8)*amp;
+  tree.setAttribute("transform","rotate("+a+" 400 382)");
+  var CV=Math.max(RAIN,WIN*.6),gr=lerp(255,125,CV),gg=lerp(255,138,CV),gb=lerp(255,152,CV);
+  clouds.forEach(function(c){
+    if(!reduce){c.x+=c.v*dt*(1+RAIN*1.5);if(c.x>920)c.x=-110}
+    c.g.setAttribute("transform","translate("+c.x+" "+(c.y+RAIN*22)+") scale("+(c.s*(1+RAIN*.25))+")");
+    c.g.setAttribute("fill","rgb("+gr+","+gg+","+gb+")");
+  });
+  var n=reduce?0:Math.floor(RAIN*NR);
+  drops.forEach(function(d,i){
+    if(i>=n){d.el.setAttribute("opacity",0);d.y=-10-Math.random()*60;return}
+    d.y+=d.v*dt;
+    if(d.y>=377){var s=splashes[sIdx++%splashes.length];s.age=0;s.el.setAttribute("cx",d.x);d.y=-10-Math.random()*60;d.x=Math.random()*800}
+    d.el.setAttribute("x1",d.x);d.el.setAttribute("y1",d.y);d.el.setAttribute("x2",d.x-3);d.el.setAttribute("y2",d.y+12);
+    d.el.setAttribute("opacity",d.y>0?.7:0);
+  });
+  splashes.forEach(function(s){
+    if(s.age<1){s.age+=dt/.45;var rx=3+s.age*9;s.el.setAttribute("rx",rx);s.el.setAttribute("ry",rx*.3);s.el.setAttribute("opacity",Math.max(0,(1-s.age)*.8))}
+    else s.el.setAttribute("opacity",0);
+  });
+  var ns=reduce?0:Math.floor(seg(WIN,.05,.35)*NF);
+  flakes.forEach(function(f,i){
+    if(i>=ns){f.el.setAttribute("opacity",0);f.y=-10-Math.random()*60;return}
+    f.y+=f.v*dt;f.ph+=dt;
+    if(f.y>=380){f.y=-8;f.x=Math.random()*800}
+    f.el.setAttribute("cx",f.x+Math.sin(f.ph*1.3)*14);f.el.setAttribute("cy",f.y);f.el.setAttribute("opacity",f.y>0?.9:0);
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* playback */
+var playing=false,last=0,btn=$("play");
+function setBtn(){btn.textContent=playing?"Pause":(P>=1?"Replay":"Play")}
+function tick(now){
+  if(!playing)return;
+  var dt=now-last;last=now;
+  var np=P+dt/DURATION;
+  if(np>=1){np=1;playing=false}
+  render(np);setBtn();
+  if(playing)requestAnimationFrame(tick);
+}
+function start(){if(P>=1)render(0);playing=true;last=performance.now();setBtn();requestAnimationFrame(tick)}
+btn.addEventListener("click",function(){if(playing){playing=false;setBtn()}else start()});
+$("scrub").addEventListener("input",function(e){playing=false;render(e.target.value/1000);setBtn()});
+
+render(0);setBtn();
+if(!reduce)setTimeout(start,600);
+})();
+</script>
+</body>
+</html>
